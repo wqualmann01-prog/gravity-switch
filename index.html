@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity Switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A PIXEL PLATFORMER</p>
+        <h1>GRAVITY <span>SWITCH</span></h1>
+      </div>
+      <div class="top-stats">
+        <div><small>LEVEL</small><strong id="levelLabel">1</strong></div>
+        <div><small>CRYSTALS</small><strong id="crystalLabel">0</strong></div>
+        <div><small>BEST</small><strong id="bestLabel">1</strong></div>
+      </div>
+    </header>
+
+    <section class="game-frame">
+      <canvas id="game" width="960" height="540" aria-label="Gravity Switch game"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <p class="eyebrow" id="overlayEyebrow">WELCOME, EXPLORER</p>
+          <h2 id="overlayTitle">FLIP YOUR WORLD</h2>
+          <p id="overlayText">Switch gravity to walk on the ceiling, dodge hazards, collect crystals, and reach the portal.</p>
+          <button id="startButton" class="primary">START GAME</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hud">
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready when you are.</span>
+      </div>
+      <div class="controls">
+        <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+        <span><kbd>W</kbd> / <kbd>SPACE</kbd> Flip gravity</span>
+        <span><kbd>R</kbd> Restart level</span>
+        <span><kbd>ESC</kbd> Pause</span>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="card">
+        <div class="card-heading">
+          <div><p class="eyebrow">YOUR LOADOUT</p><h3>UPGRADES</h3></div>
+          <span class="currency"><span class="crystal">◆</span> <b id="upgradeCurrency">0</b></span>
+        </div>
+        <div class="upgrade-list">
+          <div class="upgrade">
+            <div><b>Extra Heart</b><small>Start each level with one more hit point.</small></div>
+            <button data-upgrade="heart" class="buy">◆ 8</button>
+            <span id="heartLevel" class="upgrade-level">0/2</span>
+          </div>
+          <div class="upgrade">
+            <div><b>Crystal Magnet</b><small>Collect crystals from a little farther away.</small></div>
+            <button data-upgrade="magnet" class="buy">◆ 6</button>
+            <span id="magnetLevel" class="upgrade-level">0/3</span>
+          </div>
+          <div class="upgrade">
+            <div><b>Quick Flip</b><small>Shorter cooldown between gravity flips.</small></div>
+            <button data-upgrade="flip" class="buy">◆ 10</button>
+            <span id="flipLevel" class="upgrade-level">0/2</span>
+          </div>
+        </div>
+        <p class="tiny-note">Upgrades and your best level are saved in this browser.</p>
+      </article>
+
+      <article class="card guide">
+        <p class="eyebrow">FIELD GUIDE</p>
+        <h3>HOW TO PLAY</h3>
+        <ul>
+          <li><i class="swatch player"></i> Move left and right across platforms.</li>
+          <li><i class="swatch flip"></i> Flip gravity to land on the ceiling.</li>
+          <li><i class="swatch crystal-swatch"></i> Collect crystals to buy upgrades.</li>
+          <li><i class="swatch hazard"></i> Avoid red spikes and roaming bots.</li>
+          <li><i class="swatch portal"></i> Reach the portal to advance.</li>
+        </ul>
+        <p class="tiny-note">Every level is generated from a new layout. Watch your footing!</p>
+      </article>
+    </section>
+    <footer>GRAVITY SWITCH <span>•</span> Built for the curious</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
